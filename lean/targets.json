@@ -24,6 +24,30 @@
           "value": "该猜想为末尾若干块砖为白砖的双色铺法计数提出了另一种二项式求和公式。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero upper bound leaves one summand. A negative upper bound makes the sum empty, including the Table 3 example (4, 2, 1). A negative exponent is a reciprocal power of two.",
+        "correspondence": {
+          "conclusion": "The rational cast of the tiling count equals two to the integer power n minus m times the finite sum of the two stated binomial factors.",
+          "correspondence": "The manuscript abbreviates r plus one minus s as m. The Lean integer interval preserves the printed bounds, and the binomial entries have their ordinary natural values on that interval.",
+          "definitions": "An ordered list represents a strip tiling from left to right. A red unit is none and a white tile of length k plus one is some k. Length, red count and white suffix are checked by the subtype.",
+          "hypotheses": "All three parameters are positive, and the suffix comprises the last s tiles. The target allows every positive s, including values exceeding r plus one.",
+          "reviewer": "site-review-YuJRJKUoT0vTcwHFrENQQsbu1eEVqnpfTQaz868EtW0",
+          "scope": "The target is the displayed universal equality of Conjecture 2.2. The subsequent remark about s equal to zero and the separate questions in Section 3 are outside this target.",
+          "source_statement": "The frozen statement restates Conjecture 2.2 on page 4 of arXiv:2001.11089v1, using the tilings of Definitions 1.1 and 2.1 on pages 1 and 3."
+        },
+        "dependencies": "The file imports Mathlib. The target uses standard list operations, cardinality, the integer finite interval, binomial coefficients and rational powers.",
+        "domains": "The parameters are positive naturals, tile lengths are positive naturals, m and the summation index are integers, and the equality is in the rationals.",
+        "evidence": {
+          "audit_sha256": "eb9d0a4925c61ddf76f0e1deedcbb52e675f9350b8e69521ec902e561e915130",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f0ec86ff9f93588caba14d9a7ebedca6fb1ec8da99428f441aef58f17e59db83"
+        },
+        "nonvacuity": "For every admissible triple the r red units followed by n plus s white units form an eligible list. The number of tiles and each length are bounded by the board length.",
+        "preparer": "site-publication-60da0c0b8ed3da1cbc287c378aa1e114d495414f",
+        "reviewer": "site-review-YuJRJKUoT0vTcwHFrENQQsbu1eEVqnpfTQaz868EtW0",
+        "source_sha256": "8c719fc3b65b6675a560f799529c78f90b92f9312683a46c510f87d1c965a6d2",
+        "target_digest": "fb905bf453c2753ac94a2e4609d051cdbfa4aa5eee6ac12807fdf1594ba9b042"
+      },
       "source": {
         "authors": [
           "Robert Davis",
@@ -35,7 +59,7 @@
         "revision": "60da0c0b8ed3da1cbc287c378aa1e114d495414f",
         "sha256": "8c719fc3b65b6675a560f799529c78f90b92f9312683a46c510f87d1c965a6d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fb905bf453c2753ac94a2e4609d051cdbfa4aa5eee6ac12807fdf1594ba9b042"
     }
   }
