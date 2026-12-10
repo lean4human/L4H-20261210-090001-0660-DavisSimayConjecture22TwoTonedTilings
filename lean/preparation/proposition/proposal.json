@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $s,r,n$, let $a_s(r,n)$ count",
+      "id": "positive-domain",
+      "lean_fragment": "∀ s r n : ℕ, 1 ≤ s → 1 ≤ r → 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "count the ordered tilings of a strip of $n+r+s$ cells with exactly $r$ indistinguishable red unit squares and white tiles of arbitrary positive integer lengths.",
+      "id": "ordered-strip-and-tile-lengths",
+      "lean_fragment": "{tiles : List (Option ℕ) //\n    (tiles.map (fun\n      | none => 1\n      | some k => k + 1)).sum = n + r + s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with exactly $r$ indistinguishable red unit squares and white tiles of arbitrary positive integer lengths.",
+      "id": "red-unit-count",
+      "lean_fragment": "tiles.count none = r ∧\n    s ≤ tiles.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The last $s$ tiles must all be white.",
+      "id": "terminal-white-tiles",
+      "lean_fragment": "s ≤ tiles.length ∧\n    (tiles.drop (tiles.length - s)).all Option.isSome = true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following identity hold for every such triple?",
+      "id": "cardinality-and-equality",
+      "lean_fragment": "(Nat.card (davisSimayTilings s r n) : ℚ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equality is interpreted over $\\mathbb{Q}$ so that a negative exponent of $2$ is allowed.",
+      "id": "signed-shift-and-power",
+      "lean_fragment": "let m : ℤ := (r : ℤ) + 1 - (s : ℤ)\n    (Nat.card (davisSimayTilings s r n) : ℚ) =\n      (2 : ℚ) ^ ((n : ℤ) - m) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $j$ ranges over the integers with $0\\le j\\le m$, and the sum is zero if $m<0$.",
+      "id": "integer-sum",
+      "lean_fragment": "(Finset.Icc (0 : ℤ) m).sum (fun j =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_s(r,n)=2^{\\,n-m}\\sum_{j=0}^{m}\\binom{m}{j}\\binom{n+r-j}{n}.",
+      "id": "binomial-product",
+      "lean_fragment": "(m.toNat.choose j.toNat : ℚ) *\n            (((n : ℤ) + (r : ℤ) - j).toNat.choose n : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-60da0c0b8ed3da1cbc287c378aa1e114d495414f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition encodes ordered tilings by a list of red units and white lengths. It states the positive-parameter conjecture, with integer summation bounds and a rational power of two.",
+      "credit": "Robert Davis and Greg Simay posed Conjecture 2.2 in arXiv:2001.11089v1. Their Table 3 supplies the count used in a counterexample. The TrureTuring dossier identifies that witness and records a separate five-tiling witness.",
+      "motivation": "Davis and Simay give a generating function and recall an earlier binomial sum for two-toned tilings ending with a prescribed number of white tiles. Conjecture 2.2 asks for a second binomial expression for the same count.",
+      "statement": "For positive integers $s,r,n$, let $a_s(r,n)$ count the ordered tilings of a strip of $n+r+s$ cells with exactly $r$ indistinguishable red unit squares and white tiles of arbitrary positive integer lengths. The last $s$ tiles must all be white.\n\nSet $m=r+1-s$. Does the following identity hold for every such triple?\n\n$$\na_s(r,n)=2^{\\,n-m}\\sum_{j=0}^{m}\\binom{m}{j}\\binom{n+r-j}{n}.\n$$",
+      "title": "Davis–Simay Conjecture 2.2 on two-toned tilings ending in white tiles"
+    },
+    "zh": {
+      "contribution": "Lean 命题用有序列表表示铺法，逐项记录红色单位砖与白砖长度。等式沿用原文的正整数范围，以整数区间求和，并在有理数中计算二的整数次幂。",
+      "credit": "Robert Davis 与 Greg Simay 在 arXiv:2001.11089v1 提出猜想 2.2。同篇论文表 3 提供了反例所用的计数。TrureTuring 档案指出该反例，并另记载了一个有五种铺法的反例。",
+      "motivation": "Davis 与 Simay 给出了末尾指定若干块白砖的双色铺法的生成函数，并引用了一个已有的二项式求和公式。猜想 2.2 为同一计数提出第二个二项式表达式。",
+      "statement": "对任意正整数 $s,r,n$，记 $a_s(r,n)$ 为长 $n+r+s$ 格的条带的有序铺法数。每种铺法恰有 $r$ 块不可区分的红色单位方砖，白砖的长度可为任意正整数，最后 $s$ 块砖均为白砖。\n\n令 $m=r+1-s$。下列恒等式是否对每组这样的参数都成立？\n\n$$\na_s(r,n)=2^{\\,n-m}\\sum_{j=0}^{m}\\binom{m}{j}\\binom{n+r-j}{n}.\n$$",
+      "title": "Davis–Simay 关于末尾为白砖的双色铺法计数的猜想 2.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090001-0660-DavisSimayConjecture22TwoTonedTilings",
+  "review_scope": {
+    "boundary_cases": "A zero upper bound leaves one summand. A negative upper bound makes the sum empty, including the Table 3 example (4, 2, 1). A negative exponent is a reciprocal power of two.",
+    "correspondence": {
+      "conclusion": "The rational cast of the tiling count equals two to the integer power n minus m times the finite sum of the two stated binomial factors.",
+      "correspondence": "The manuscript abbreviates r plus one minus s as m. The Lean integer interval preserves the printed bounds, and the binomial entries have their ordinary natural values on that interval.",
+      "definitions": "An ordered list represents a strip tiling from left to right. A red unit is none and a white tile of length k plus one is some k. Length, red count and white suffix are checked by the subtype.",
+      "hypotheses": "All three parameters are positive, and the suffix comprises the last s tiles. The target allows every positive s, including values exceeding r plus one.",
+      "reviewer": "site-review-YuJRJKUoT0vTcwHFrENQQsbu1eEVqnpfTQaz868EtW0",
+      "scope": "The target is the displayed universal equality of Conjecture 2.2. The subsequent remark about s equal to zero and the separate questions in Section 3 are outside this target.",
+      "source_statement": "The frozen statement restates Conjecture 2.2 on page 4 of arXiv:2001.11089v1, using the tilings of Definitions 1.1 and 2.1 on pages 1 and 3."
+    },
+    "dependencies": "The file imports Mathlib. The target uses standard list operations, cardinality, the integer finite interval, binomial coefficients and rational powers.",
+    "domains": "The parameters are positive naturals, tile lengths are positive naturals, m and the summation index are integers, and the equality is in the rationals.",
+    "nonvacuity": "For every admissible triple the r red units followed by n plus s white units form an eligible list. The number of tiles and each length are bounded by the board length.",
+    "preparer": "site-publication-60da0c0b8ed3da1cbc287c378aa1e114d495414f",
+    "reviewer": "site-review-YuJRJKUoT0vTcwHFrENQQsbu1eEVqnpfTQaz868EtW0",
+    "source_sha256": "8c719fc3b65b6675a560f799529c78f90b92f9312683a46c510f87d1c965a6d2",
+    "target_digest": "fb905bf453c2753ac94a2e4609d051cdbfa4aa5eee6ac12807fdf1594ba9b042"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Davis",
+      "Greg Simay"
+    ],
+    "locator": "§2, Conjecture 2.2, printed and PDF p. 4. Definition 1.1 on p. 1 and Definition 2.1 on p. 3 specify the tilings. Table 3 on p. 3 gives a counterexample to the printed equality.",
+    "path": "README.md",
+    "prior_credit": "Davis and Simay posed the equality on p. 4. Their Table 3 already gives $a_4(2,1)=7$. Substituting $(s,r,n)=(4,2,1)$ in the printed formula makes $m=-1$, so the right-hand side is zero and the table entry refutes the universal identity. The TrureTuring dossier identifies this witness and records the separate counterexample $a_3(1,1)=5$.",
+    "revision": "60da0c0b8ed3da1cbc287c378aa1e114d495414f",
+    "sha256": "8c719fc3b65b6675a560f799529c78f90b92f9312683a46c510f87d1c965a6d2"
+  },
+  "source_digest": "8c719fc3b65b6675a560f799529c78f90b92f9312683a46c510f87d1c965a6d2",
+  "sources": {
+    "README.md": {
+      "sha256": "8c719fc3b65b6675a560f799529c78f90b92f9312683a46c510f87d1c965a6d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A red unit tile is represented by none. A white tile of length k + 1 is some k. -/\ndef davisSimayTilings (s r n : ℕ) :=\n  {tiles : List (Option ℕ) //\n    (tiles.map (fun\n      | none => 1\n      | some k => k + 1)).sum = n + r + s ∧\n    tiles.count none = r ∧\n    s ≤ tiles.length ∧\n    (tiles.drop (tiles.length - s)).all Option.isSome = true}\n\n/-- Davis–Simay Conjecture 2.2 with its printed range of parameters. -/\ndef wishpool_target_prop : Prop :=\n  ∀ s r n : ℕ, 1 ≤ s → 1 ≤ r → 1 ≤ n →\n    let m : ℤ := (r : ℤ) + 1 - (s : ℤ)\n    (Nat.card (davisSimayTilings s r n) : ℚ) =\n      (2 : ℚ) ^ ((n : ℤ) - m) *\n        (Finset.Icc (0 : ℤ) m).sum (fun j =>\n          (m.toNat.choose j.toNat : ℚ) *\n            (((n : ℤ) + (r : ℤ) - j).toNat.choose n : ℚ))\n",
+    "state": "preparing",
+    "target_digest": "fb905bf453c2753ac94a2e4609d051cdbfa4aa5eee6ac12807fdf1594ba9b042"
+  },
+  "target_id": "proposition"
+}

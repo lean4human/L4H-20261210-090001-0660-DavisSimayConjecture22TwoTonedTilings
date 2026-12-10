@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero values of s, r or n are outside the conjecture. Large positive s values, including s greater than r plus one, remain inside it.",
+      "clause": "positive-domain",
+      "conclusion": "For each qualifying triple, the body of wishpool_target_prop asserts the conjectured count equality itself.",
+      "definitions": "The positive integers in the manuscript correspond to natural numbers satisfying a lower bound of one in Lean.",
+      "dependencies": "The binder uses natural numbers and their usual order. No theorem about tilings supplies any of its assumptions.",
+      "hypotheses": "The anchors impose exactly the three positivity conditions printed in Conjecture 2.2. There is no upper bound on s or lower bound on m.",
+      "nonvacuity": "The triple with s, r and n all equal to one satisfies every positivity condition in the Lean binder.",
+      "quantifiers": "The proposition quantifies universally over s, r and n, in that order. Each Lean assumption applies to its own universally quantified natural number.",
+      "scope_and_credit": "Davis and Simay state this positive parameter range in Conjecture 2.2 on page 4 of arXiv:2001.11089v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value some zero is a white unit tile, distinct from the red unit tile none. A tile longer than the strip cannot occur in a qualifying list.",
+      "clause": "ordered-strip-and-tile-lengths",
+      "conclusion": "Every list satisfying the tiling conditions specifies the positions, colours and lengths of a unique ordered tiling, and reading a strip left to right recovers its list.",
+      "definitions": "Reading the list from left to right places each tile after the preceding one. The tag none has length one and some k has length k plus one.",
+      "dependencies": "The length encoding uses Option, List.map and the sum of natural lengths, with no extra combinatorial counting assumption.",
+      "hypotheses": "The mapped lengths must sum to n plus r plus s. Positive lengths make the list cover the strip with tiles meeting at successive boundaries.",
+      "nonvacuity": "A list with all r red units followed by n plus s white units has the required total length and gives an eligible tiling.",
+      "quantifiers": "The type uses an ordered list of tile positions for each fixed triple. Each white position carries its own natural length parameter.",
+      "scope_and_credit": "The ordered geometry and allowable tiles follow from the introduction and Definition 1.1 on page 1, with the strip length from Definition 2.1 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A white unit is some zero and therefore contributes zero to the count of none entries even though it spans one cell.",
+      "clause": "red-unit-count",
+      "conclusion": "The eligible lists distinguish red positions by their order while attaching no identifying label to a red square. White lengths then sum to n plus s.",
+      "definitions": "All red units share the same tag none. Every white tile has a some tag whose natural payload determines its positive length.",
+      "dependencies": "List.count counts occurrences using equality on Option ℕ. The length map gives each counted red square length one.",
+      "hypotheses": "The equality tiles.count none = r requires exactly r occurrences of a red unit. The suffix-length condition in the same fragment is a separate conjunct.",
+      "nonvacuity": "The list obtained by placing r copies of none at the front and n plus s copies of some zero at the end satisfies the multiplicity condition.",
+      "quantifiers": "The multiplicity check is applied to each list of tiles associated with the fixed red count r.",
+      "scope_and_credit": "Definition 1.1 on page 1 specifies indistinguishable red squares. Definition 2.1 on page 3 retains exactly r of them for this statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A suffix can start at the first position when s equals the list length. Positive r excludes that case from the conjecture tilings because they must contain a red tile.",
+      "clause": "terminal-white-tiles",
+      "conclusion": "The final s tiles are white, allowing an earlier white tile adjacent to that suffix. The test counts tile positions regardless of the length of each white tile.",
+      "definitions": "Dropping the prefix of length tiles.length minus s leaves the last s positions when the list has at least s entries. Option.isSome recognizes a white tile.",
+      "dependencies": "The check uses List.length, natural subtraction under the length guard, List.drop and List.all with Option.isSome.",
+      "hypotheses": "The length guard ensures there are at least s positions before the all-white test is applied to the suffix.",
+      "nonvacuity": "Putting all red squares first and n plus s white unit tiles last gives at least s white positions at the end.",
+      "quantifiers": "For each eligible list, the white condition applies to every one of its last s tile positions.",
+      "scope_and_credit": "Definition 2.1 on page 3 imposes exactly this condition on the last s tiles in Davis and Simay’s count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For fixed inputs, the strip length bounds both the list length and each tile length. The subtype is finite, so the cardinality denotes its ordinary counting value.",
+      "clause": "cardinality-and-equality",
+      "conclusion": "The target asks for equality of the tiling count and the displayed product. Establishing a counterexample gives the negation of this same proposition.",
+      "definitions": "Nat.card counts the subtype of ordered lists that meet the strip length, red multiplicity and terminal-white conditions. The count is cast to the rationals.",
+      "dependencies": "The left side uses Nat.card of a finite type and the natural-to-rational cast. Its finiteness follows from the bounds implied by the definition.",
+      "hypotheses": "The list conditions determine the counted type. Positivity comes solely from the three outer implications in the conjecture.",
+      "nonvacuity": "There is an eligible list with all red squares first and all white tiles of unit length. The count therefore has the intended positive value for each admissible triple.",
+      "quantifiers": "The equality is the conclusion for each of the universally quantified positive triples.",
+      "scope_and_credit": "Davis and Simay put the cardinality on the left in Conjecture 2.2. Their Table 3 gives the data for the counterexample identified in the TrureTuring dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s equal to r plus one, m equals zero. At (s, r, n) equal to (1, 2, 1), m equals two and the exponent equals minus one.",
+      "clause": "signed-shift-and-power",
+      "conclusion": "Using rational base two and an integer exponent gives the manuscript factor, including the reciprocal power when the exponent is negative.",
+      "definitions": "The manuscript abbreviation m is r plus one minus s. The integer exponent n minus m expands to the printed exponent n minus r minus one plus s.",
+      "dependencies": "The factor uses ordinary integer arithmetic and integer powers of rational numbers. Both the count and the binomial factors inhabit the same field.",
+      "hypotheses": "Positive r, s and n allow either sign for m and also allow a negative n minus m. Casting before subtraction preserves these possibilities.",
+      "nonvacuity": "The base two is nonzero in the rational numbers, so its negative powers are well defined on the admissible domain.",
+      "quantifiers": "The let-bound integer m is uniquely determined for each positive triple. The exponent is evaluated at that same triple.",
+      "scope_and_credit": "The change of notation is recorded in the frozen manuscript. The exponent itself is the one printed in Davis and Simay’s display on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If m equals zero the unique index is zero. If m equals minus one or any smaller integer, the interval is empty.",
+      "clause": "integer-sum",
+      "conclusion": "The Lean sum has exactly the index set described in the assumptions. For a negative upper endpoint it takes the additive identity.",
+      "definitions": "Finset.Icc with lower endpoint zero and upper endpoint m is the ordered integer interval used by the manuscript’s summation.",
+      "dependencies": "The interpretation needs the integer interval and finite-sum operations from Mathlib. Their indexing gives the conventional empty sum.",
+      "hypotheses": "Membership of the interval supplies both inequalities on j. The target has no hypothesis that m be nonnegative.",
+      "nonvacuity": "The one-term case occurs inside the original domain. The empty case also occurs there, including the triple (4, 2, 1) from Table 3.",
+      "quantifiers": "The bound variable j ranges over a finite interval of integers for each triple, with both endpoints included.",
+      "scope_and_credit": "Page 4 prints a sum from zero to r plus one minus s. The manuscript states the empty-sum convention that fixes its meaning across the full printed range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m equal to zero, the first coefficient is choose zero zero and the second is choose n from n plus r. Negative m has no indexed terms.",
+      "clause": "binomial-product",
+      "conclusion": "The integer-to-natural conversions preserve the actual upper and lower entries wherever a term occurs. The product is exactly the printed pair of binomial coefficients.",
+      "definitions": "The first coefficient chooses j from m. The second chooses n from n plus r minus j. The natural binomial values are cast to the rationals and multiplied.",
+      "dependencies": "Nat.choose supplies ordinary binomial coefficients and Int.toNat is used only on nonnegative entries of contributing terms.",
+      "hypotheses": "For a summand, zero is at most j, j is at most m, and m is at most r since s is at least one. Thus n plus r minus j is at least n.",
+      "nonvacuity": "There are admissible triples with m equal to zero and with m positive. At those triples the chosen binomial entries lie within their ordinary natural ranges.",
+      "quantifiers": "For each integer j in the sum, both binomial coefficients are evaluated at the same triple and that index.",
+      "scope_and_credit": "The two binomial entries, with r plus one minus s abbreviated to m, agree with Davis and Simay’s display on page 4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f0ec86ff9f93588caba14d9a7ebedca6fb1ec8da99428f441aef58f17e59db83",
+  "repository": "lean4human/L4H-20261210-090001-0660-DavisSimayConjecture22TwoTonedTilings",
+  "reviewer_operation": "site-review-YuJRJKUoT0vTcwHFrENQQsbu1eEVqnpfTQaz868EtW0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definitions 1.1 and 2.1 and the complete display of Conjecture 2.2 were checked against the frozen manuscript and Lean target. The clauses account for the three positive parameters, total length and ordered tiles, red multiplicity, terminal white suffix, the cast cardinality and equality, the signed shift and rational power, both summation endpoints, and both binomial factors. The two language versions use the same formula strings and state the same definitions and assumptions. Table 3 supplies a counterexample in the printed range, so preserving that range is essential.",
+  "source_digest": "8c719fc3b65b6675a560f799529c78f90b92f9312683a46c510f87d1c965a6d2",
+  "target_id": "proposition"
+}
