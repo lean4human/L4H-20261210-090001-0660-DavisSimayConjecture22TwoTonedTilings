@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-090001-0660-DavisSimayConjecture22TwoTonedTilings",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $s,r,n$, let $a_s(r,n)$ count the ordered tilings of a strip of $n+r+s$ cells with exactly $r$ indistinguishable red unit squares and white tiles of arbitrary positive integer lengths. The last $s$ tiles must all be white.\n\nSet $m=r+1-s$. Does the following identity hold for every such triple?\n\n$$\na_s(r,n)=2^{\\,n-m}\\sum_{j=0}^{m}\\binom{m}{j}\\binom{n+r-j}{n}.\n$$",
+          "title": "Davis–Simay Conjecture 2.2 on two-toned tilings ending in white tiles",
+          "value": "The conjecture asks for a second binomial expression for the number of two-toned tilings with a prescribed white suffix."
+        },
+        "zh": {
+          "statement": "对任意正整数 $s,r,n$，记 $a_s(r,n)$ 为长 $n+r+s$ 格的条带的有序铺法数。每种铺法恰有 $r$ 块不可区分的红色单位方砖，白砖的长度可为任意正整数，最后 $s$ 块砖均为白砖。\n\n令 $m=r+1-s$。下列恒等式是否对每组这样的参数都成立？\n\n$$\na_s(r,n)=2^{\\,n-m}\\sum_{j=0}^{m}\\binom{m}{j}\\binom{n+r-j}{n}.\n$$",
+          "title": "Davis–Simay 关于末尾为白砖的双色铺法计数的猜想 2.2",
+          "value": "该猜想为末尾若干块砖为白砖的双色铺法计数提出了另一种二项式求和公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert Davis",
+          "Greg Simay"
+        ],
+        "locator": "§2, Conjecture 2.2, printed and PDF p. 4. Definition 1.1 on p. 1 and Definition 2.1 on p. 3 specify the tilings. Table 3 on p. 3 gives a counterexample to the printed equality.",
+        "path": "README.md",
+        "prior_credit": "Davis and Simay posed the equality on p. 4. Their Table 3 already gives $a_4(2,1)=7$. Substituting $(s,r,n)=(4,2,1)$ in the printed formula makes $m=-1$, so the right-hand side is zero and the table entry refutes the universal identity. The TrureTuring dossier identifies this witness and records the separate counterexample $a_3(1,1)=5$.",
+        "revision": "60da0c0b8ed3da1cbc287c378aa1e114d495414f",
+        "sha256": "8c719fc3b65b6675a560f799529c78f90b92f9312683a46c510f87d1c965a6d2"
+      },
+      "state": "preparing",
+      "target_digest": "fb905bf453c2753ac94a2e4609d051cdbfa4aa5eee6ac12807fdf1594ba9b042"
+    }
+  }
 }
